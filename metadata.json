@@ -1,0 +1,8 @@
+{
+  "name": "Kinetic Bazaar",
+  "description": "Kinetic Bazaar — Bangladesh's curated modern marketplace for electronics, fashion, home lighting, and handcrafted goods with bKash, Nagad, and Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

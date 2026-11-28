@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: 40 20% 99%;
+  --foreground: 240 6% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 6% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 10%;
+  --primary: 43 74% 48%;
+  --primary-foreground: 0 0% 8%;
+  --secondary: 40 20% 95%;
+  --secondary-foreground: 240 6% 10%;
+  --muted: 40 14% 94%;
+  --muted-foreground: 240 4% 42%;
+  --accent: 160 100% 30%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 354 81% 52%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 35 12% 89%;
+  --input: 35 12% 89%;
+  --ring: 43 74% 48%;
+  --radius: 0.75rem;
+  --font-heading: "Outfit", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-bengali: "Hind Siliguri", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.dark {
+  --background: 240 10% 5%;
+  --foreground: 0 0% 96%;
+  --card: 240 8% 8%;
+  --card-foreground: 0 0% 96%;
+  --popover: 240 8% 8%;
+  --popover-foreground: 0 0% 96%;
+  --primary: 43 74% 52%;
+  --primary-foreground: 240 10% 5%;
+  --secondary: 240 6% 13%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 240 6% 13%;
+  --muted-foreground: 240 5% 65%;
+  --accent: 160 84% 39%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 354 81% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 6% 17%;
+  --input: 240 6% 17%;
+  --ring: 43 74% 52%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-bengali: var(--font-bengali);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+
+  [lang="bn"],
+  .font-bengali {
+    font-family: var(--font-bengali);
+    line-height: 1.7;
+  }
+}
+
+.glass-blade {
+  background: hsl(var(--background) / 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #c9a227 0%, #f1d36b 50%, #c9a227 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #c9a227 0%, #e6be45 50%, #b8901d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.macro-zoom {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .macro-zoom,
+.macro-zoom:hover {
+  transform: scale(1.06);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards fade-up;
+}
